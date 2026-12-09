@@ -7,6 +7,8 @@ naming only; no repository has been created or pushed). The marks:
 License, adapted by naming only; its operative sections are
 byte-identical to the corpus license.
 
+![FIELD LOOM™ emblem](field-loom-emblem.png)
+
 ![FIELD LOOM™ — a machine woven from the field](readme-hero.png)
 
 A machine with no RAM — on three cores.
@@ -46,7 +48,7 @@ Windows — the converted code is portable C99; platform specifics live in one s
 MinGW-w64, one command (the Makefile's field-vm sources, with `shim_windows.c` in place of `shim_posix.c`, plus `disasm.c` and the Zydis amalgamation; the vendored blink objects are built per-file exactly as the Makefile builds them — this line covers the field-vm binary's own sources as the Makefile defines them):
 
 ```
-gcc -O2 -Ifield-vm/src -o field-vm.exe field-vm/src/main.c field-vm/src/agent.c field-vm/src/memtool.c field-vm/src/vm_session.c field-vm/src/x64_session.c field-vm/src/syscore/sys_session.c field-vm/src/field_gpu.c field-vm/src/field_memory.c field-vm/src/fjson.c field-vm/src/sha256.c field-vm/src/md5.c field-vm/src/diagnose.c field-vm/src/disasm.c field-vm/src/zydis/Zydis.c field-vm/src/shim_windows.c -lm
+gcc -O2 -Ifield-vm/src -Ifield-vm/src/zydis -o field-vm.exe field-vm/src/main.c field-vm/src/agent.c field-vm/src/memtool.c field-vm/src/vm_session.c field-vm/src/x64_session.c field-vm/src/syscore/sys_session.c field-vm/src/field_gpu.c field-vm/src/field_memory.c field-vm/src/fjson.c field-vm/src/sha256.c field-vm/src/md5.c field-vm/src/diagnose.c field-vm/src/disasm.c field-vm/src/zydis/Zydis.c field-vm/src/shim_windows.c -lm
 ```
 
 (The Makefile compiles the Zydis unit as C11/gnu11 and the blink units with blink's own flags; the line above builds the field-vm binary's own sources in one command — the full verified build, all cores, is the Linux `make build`.)
@@ -54,10 +56,10 @@ gcc -O2 -Ifield-vm/src -o field-vm.exe field-vm/src/main.c field-vm/src/agent.c 
 MSVC, one command:
 
 ```
-cl /O2 /I field-vm\src field-vm\src\main.c field-vm\src\agent.c field-vm\src\memtool.c field-vm\src\vm_session.c field-vm\src\x64_session.c field-vm\src\syscore\sys_session.c field-vm\src\field_gpu.c field-vm\src\field_memory.c field-vm\src\fjson.c field-vm\src\sha256.c field-vm\src\md5.c field-vm\src\diagnose.c field-vm\src\disasm.c field-vm\src\zydis\Zydis.c field-vm\src\shim_windows.c /Fe:field-vm.exe
+cl /O2 /I field-vm\src /I field-vm\src\zydis field-vm\src\main.c field-vm\src\agent.c field-vm\src\memtool.c field-vm\src\vm_session.c field-vm\src\x64_session.c field-vm\src\syscore\sys_session.c field-vm\src\field_gpu.c field-vm\src\field_memory.c field-vm\src\fjson.c field-vm\src\sha256.c field-vm\src\md5.c field-vm\src\diagnose.c field-vm\src\disasm.c field-vm\src\zydis\Zydis.c field-vm\src\shim_windows.c /Fe:field-vm.exe
 ```
 
-The RISC-V core's Windows build is ready by construction — portable code, the shim carries the Windows implementations (QueryPerformanceCounter, conio keyboard, CreateDirectoryA), and no POSIX-only call exists outside `shim_posix.c` (a battery check greps for exactly that). It has **not** been run on Windows; the verified runs are the Linux ones below. **Scope notes (2026-12-08):** the x86_64 user-mode core is vendored blink, whose sources are POSIX: that core is **Linux-only**. The Bochs / PHI SHUTTLE™ system core's Windows build state is **UNVERIFIED** — the Shuttle session's process model is Linux-only in this build (it runs the converted Bochs as a child process), and no Windows build of it is claimed. The verified full build (all three cores) is the Linux `make build`.
+The RISC-V core's Windows build is ready by construction — portable code, the shim carries the Windows implementations (QueryPerformanceCounter, conio keyboard, CreateDirectoryA), and no POSIX-only call exists outside `shim_posix.c` (a battery check greps for exactly that). It has **not** been run on Windows; the verified runs are the Linux ones below. `build-windows.cmd` at the package root runs the MinGW build as one command. **Scope notes (2026-12-08):** the x86_64 user-mode core is vendored blink, whose sources are POSIX: that core is **Linux-only**. The Bochs / PHI SHUTTLE™ system core's session process model is Linux-only in this build (it runs the converted Bochs as a child process): in a Windows build, booting that core is **refused by name through the agent protocol** (`core_unavailable` — the refusal was implemented with the 2026-12-08 harness check's Part 4, in place of the earlier unverified state), and no Windows run of it is claimed. The verified full build (all three cores) is the Linux `make build`.
 
 ## Run it like upstream
 
@@ -222,6 +224,8 @@ make battery    # 57/57 on this machine: layer md5s, the layer's own self-check,
                 # disasm known-instructions check
 ```
 
+The 57/57 above was recorded on an unloaded machine. One under-load run on this 1.5-CPU box — while a GUI screenshot re-capture session was running concurrently — reported 50/57 with no code change between runs (contention; the mechanism is unprovable, as that run's results were not retained); battery results are now preserved per run (final report §33, R2-2).
+
 ## Layout
 
 ```
@@ -240,12 +244,15 @@ workloads/sys/           LMTEST, the authored long-mode test OS + its stock-Boch
 checks/                  the battery, the layer gate, the agent demo
 reports/                 baseline records, the core evaluation, the direct-form derivations, the final report
 INTEGRATION.md           where the Mint kernel attaches
+AGENT-MANUAL.md          the agent harness operator's manual (machine + harness, every command)
+DRIVE-CARD.md            the one-page quick reference for driving the machine
+build-windows.cmd        the Windows (MinGW) build as one command
 ```
 
 ## Not claimed
 
 - No run on the field computer or Field OS. The verified runs are this machine's.
-- No Windows run. The RISC-V core's Windows build is ready by construction (above), not by a run; the x86_64 core is Linux-only, and the PHI SHUTTLE™ core's Windows build state is unverified with its session process model Linux-only in this build (see the scope notes under Build). The GUI on Windows is platform-clean by construction, not run there.
+- No Windows run. The RISC-V core's Windows build is ready by construction (above), not by a run; the x86_64 core is Linux-only, and the PHI SHUTTLE™ core's session process model is Linux-only in this build — in a Windows build its boot is refused by name through the protocol (`core_unavailable`; see the scope notes under Build). The GUI on Windows is platform-clean by construction, not run there.
 - Equivalence covers the tested workloads: the W1 baremetal test and the publisher's Linux image at 4M and 12M instructions, deterministic mode (`-l -p`). Interactive timing behaviour follows upstream's code paths but is not byte-compared.
 - x86_64 (blink) equivalence covers the two verified payloads (freestanding + static glibc, user-mode ELFs under the interpreter). No dynamically-linked ELF and no JIT execution is claimed for that core. A glibc payload that returns from `main()` crashes in stock blink itself (recorded in the baseline report); that upstream behaviour is inherited, not introduced.
 - x86_64sys (PHI SHUTTLE™) verified scope is exactly the LMTEST scope stated in its section: one authored long-mode test OS, byte-identical under both firmwares. Mint itself was not run here. Stage B was not landed (reason on record in the build report), and Stage A buys no RSS win (measured pair printed in its section).
