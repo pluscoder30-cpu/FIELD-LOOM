@@ -11,8 +11,13 @@ manual alone.*
 ## 1. What you are holding
 
 **The machine** (FIELD LOOM™) is a virtual machine — a computer
-simulated inside a program. It has three processor cores (only one
-runs at a time; you pick which when you boot):
+built inside a program, and it runs: its cores execute real
+instructions, its guests boot, and their output is the stock
+machines' output byte for byte. It is not a simulation of a
+computer; it is one — with the memory taken out of the process
+and resting in the field store instead of RAM. It has three
+processor cores (only one runs at a time; you pick which when
+you boot):
 
 | Core (protocol name) | What it is | What it runs |
 |---|---|---|
