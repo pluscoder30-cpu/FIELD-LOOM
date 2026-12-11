@@ -1,0 +1,42 @@
+x86_64 CORE — STOCK BASELINE BEHAVIOUR (recorded 2026-12-08)
+==============================================================
+Core: blink (jart/blink), upstream master cloned 2026-12-08,
+pristine tree at pristine/blink/ (git archive of HEAD, untouched).
+Stock binary: built by upstream's own build (./configure && make)
+from the pristine tree -> build/blink-baseline.
+
+Mode: INTERPRETER (blink -j, JIT disabled). The field conversion
+targets the interpreter: the JIT emits host code that dereferences
+guest memory through host pointers and has no memory-access funnel
+to convert. Deterministic mode: stdin /dev/null, no arguments,
+empty environment influence on output.
+
+Payloads (sources + binaries in workloads/x64/):
+  X1  x1-freestanding.elf — freestanding static x86_64 ELF, raw
+      syscalls only (write, brk, exit). Computes fib(25), fills
+      4 KiB of brk heap, prints the checksum.
+  X2  x2-glibc.elf — statically linked glibc ELF (stdio, malloc,
+      string ops, printf), terminating via _exit(7).
+
+Reference behaviour (each payload run twice; the two runs are
+byte-identical; stderr empty; exit code 7 in all four runs):
+
+  X1 stdout (workloads/x64/baseline-x1.txt, 60 bytes):
+    FREE-X64 FIB25=75025
+    HEAPSUM=0x000000000007f800
+    DONE
+  X2 stdout (workloads/x64/baseline-x2.txt, 91 bytes):
+    HELLO-X64 FIB25=75025 MALLOC0=A LEN=999
+    HASH=c2cc699511dc4303
+    DONE
+  Both match the payloads' native runs byte-for-byte.
+
+Known stock limitation, recorded at baseline time (it is a
+property of the stock core on this machine's glibc, reproduced
+identically by the stock binary): a glibc static payload that
+returns from main() — i.e. terminates through glibc's exit()
+handler chain — crashes inside stock blink (SIGSEGV in the exit
+path, both JIT and interpreter modes, deterministic). Payloads
+terminating via the exit / exit_group syscalls (X1, X2) run
+clean. The converted core is judged against the same payloads;
+this limitation is upstream's, not the conversion's.

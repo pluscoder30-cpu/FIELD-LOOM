@@ -1,0 +1,24 @@
+{"suite": "X", "trial": "named-x2x1x2-0", "seed": 397091567, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-1", "seed": 189114723, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-2", "seed": 547085745, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-3", "seed": 624676283, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-4", "seed": 650697004, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-5", "seed": 415360523, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-6", "seed": 960622518, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "named-x2x1x2-7", "seed": 361489788, "ok": true, "detail": "x2:exit7 -> x1:exit7 -> x2:exit7", "params": {}}
+{"suite": "X", "trial": "random-walk-0", "seed": 778108979, "ok": true, "detail": "w1:full diag:ok x2:exit7 diag:ok badboot:refused linux:1M(735B) x2:exit7 diag:ok", "params": {"seq": ["w1", "x2", "badboot", "linux", "x2"]}}
+{"suite": "X", "trial": "random-walk-1", "seed": 890064255, "ok": true, "detail": "sys:lmtest diag:ok w1:full x2:exit7 w1:full sys:lmtest x2:exit7 linux:1M(735B)", "params": {"seq": ["sys", "w1", "x2", "w1", "sys", "x2", "linux"]}}
+{"suite": "X", "trial": "random-walk-2", "seed": 519235346, "ok": true, "detail": "w1:full x1:exit7 badboot:refused diag:ok x1:exit7 sys:lmtest", "params": {"seq": ["w1", "x1", "badboot", "x1", "sys"]}}
+{"suite": "X", "trial": "random-walk-3", "seed": 544948383, "ok": true, "detail": "badboot:refused diag:no-image w1:full diag:ok linux:1M(735B) badboot:refused w1:full x2:exit7 sys:lmtest", "params": {"seq": ["badboot", "w1", "linux", "badboot", "w1", "x2", "sys"]}}
+{"suite": "X", "trial": "random-walk-4", "seed": 454493933, "ok": true, "detail": "x2:exit7 linux:1M(735B) w1:full w1:full linux:1M(735B)", "params": {"seq": ["x2", "linux", "w1", "w1", "linux"]}}
+{"suite": "X", "trial": "random-walk-5", "seed": 854081732, "ok": true, "detail": "w1:full x2:exit7 badboot:refused sys:lmtest sys:lmtest w1:full w1:full", "params": {"seq": ["w1", "x2", "badboot", "sys", "sys", "w1", "w1"]}}
+{"suite": "X", "trial": "random-walk-6", "seed": 324479661, "ok": true, "detail": "x1:exit7 linux:1M(735B) x2:exit7 badboot:refused diag:ok badboot:refused diag:ok badboot:refused diag:ok", "params": {"seq": ["x1", "linux", "x2", "badboot", "badboot", "badboot"]}}
+{"suite": "X", "trial": "random-walk-7", "seed": 1020760052, "ok": true, "detail": "w1:full x1:exit7 w1:full sys:lmtest diag:ok badboot:refused", "params": {"seq": ["w1", "x1", "w1", "sys", "badboot"]}}
+{"suite": "X", "trial": "random-walk-8", "seed": 630286365, "ok": true, "detail": "sys:lmtest x2:exit7 sys:lmtest sys:lmtest diag:ok sys:lmtest w1:full w1:full x2:exit7 sys:lmtest", "params": {"seq": ["sys", "x2", "sys", "sys", "sys", "w1", "w1", "x2", "sys"]}}
+{"suite": "X", "trial": "random-walk-9", "seed": 210531707, "ok": true, "detail": "linux:1M(735B) diag:ok x2:exit7 diag:ok badboot:refused x2:exit7 badboot:refused diag:ok x2:exit7", "params": {"seq": ["linux", "x2", "badboot", "x2", "badboot", "x2"]}}
+{"suite": "X", "trial": "random-walk-10", "seed": 397005026, "ok": true, "detail": "x2:exit7 w1:full x2:exit7 diag:ok linux:1M(735B) w1:full linux:1M(735B)", "params": {"seq": ["x2", "w1", "x2", "linux", "w1", "linux"]}}
+{"suite": "X", "trial": "random-walk-11", "seed": 751021502, "ok": true, "detail": "badboot:refused linux:1M(735B) linux:1M(735B) x2:exit7 diag:ok x1:exit7 badboot:refused", "params": {"seq": ["badboot", "linux", "linux", "x2", "x1", "badboot"]}}
+{"suite": "X", "trial": "random-walk-12", "seed": 896929019, "ok": true, "detail": "linux:1M(735B) linux:1M(735B) diag:ok linux:1M(735B) diag:ok linux:1M(735B) diag:ok badboot:refused x2:exit7 badboot:refused badboot:refused w1:full", "params": {"seq": ["linux", "linux", "linux", "linux", "badboot", "x2", "badboot", "badboot", "w1"]}}
+{"suite": "X", "trial": "random-walk-13", "seed": 900213088, "ok": true, "detail": "x2:exit7 w1:full sys:lmtest sys:lmtest diag:ok w1:full diag:ok w1:full", "params": {"seq": ["x2", "w1", "sys", "sys", "w1", "w1"]}}
+{"suite": "X", "trial": "random-walk-14", "seed": 199735257, "ok": true, "detail": "x2:exit7 sys:lmtest w1:full sys:lmtest diag:ok w1:full x2:exit7", "params": {"seq": ["x2", "sys", "w1", "sys", "w1", "x2"]}}
+{"suite": "X", "trial": "random-walk-15", "seed": 20056477, "ok": true, "detail": "linux:1M(735B) linux:1M(735B) diag:ok w1:full diag:ok x1:exit7 x2:exit7 w1:full linux:1M(735B) w1:full diag:ok", "params": {"seq": ["linux", "linux", "w1", "x1", "x2", "w1", "linux", "w1"]}}

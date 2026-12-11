@@ -1,0 +1,62 @@
+BASELINE BEHAVIOUR — mini-rv32ima as pulled (stock, unmodified)
+================================================================
+Captured 2026-12-08 on this machine (Linux, gcc 13.3.0, host x86-64).
+Upstream: cnlohr/mini-rv32ima, shallow clone, 916 KB working tree.
+Core sources: mini-rv32ima/mini-rv32ima.c (13,961 B),
+              mini-rv32ima/mini-rv32ima.h (17,167 B),
+              mini-rv32ima/default64mbdtc.h (9,265 B).
+Build (stock, from the upstream Makefile's own rule):
+  gcc -o mini-rv32ima mini-rv32ima.c -g -O2 -Wall     -> clean build
+
+Timing mode for every capture: locked time base (-l, time divisor 1),
+no sleep on WFI (-p), stdin /dev/null. Under -l the guest timer is
+driven by the cycle count, so runs are deterministic: every capture
+below was produced twice and compared byte-for-byte (identical).
+
+WORKLOAD W2 — publisher's prebuilt Linux image (baseline evidence the
+VM as pulled boots a real OS):
+  Image: linux-6.1.14-rv32nommu (mini-rv32ima-images repo), 3,476,752 B,
+         md5 54e66d5e6634c5fcb5a9ca64b9203b0b
+  Command: mini-rv32ima -f Image -l -p -c 4000000
+  Result: Linux 6.1.14 boot log through early init (2,714 B of UART
+          output) ending with the frontend's final state dump.
+          Wall time 0.14 s. Capture: workloads/baseline-linux-4m.txt
+          A 12,000,000-instruction capture also taken:
+          workloads/baseline-linux-12m.txt (3,086 B).
+
+WORKLOAD W1 — deterministic RV32IMA test binary (the equivalence
+workload; assembled here with tools/asm.py because this machine has
+no RISC-V cross-compiler — the repo's own baremetal build needs the
+buildroot toolchain, which is not present):
+  Source: workloads/w1.S   Binary: workloads/w1.bin (1,244 B)
+  Command: mini-rv32ima -f w1.bin -l -p -c 10000000
+  Result: exit 0, syscon power-off at cycle 0x135e. Full transcript:
+
+W1-TEST
+MUL=fbff5385
+MULH=01b13114
+DIV=00000000
+REM=075bcd15
+DIV0=ffffffff
+REM0=075bcd15
+FIB=00012511
+LB=ffffff80
+LBU=00000080
+LH=ffff8001
+LHU=00008001
+LW=deadbeef
+AMOOLD=0000006b
+CTR=00001234
+MISA=40401101
+SCR=cafebabe
+ECALLS=00000003
+TFIRED=00000001
+DONE
+POWEROFF@0x000000000000135e
+
+  Independent spot-checks of the transcript against the RISC-V spec
+  (computed outside either emulator): 123456789*987654321 mod 2^32 =
+  0xfbff5385; fib(25) = 75025 = 0x12511; lr/sc loop x100 then
+  amoadd +7 -> old value 107 = 0x6b, amoswap leaves 0x1234 in memory;
+  div-by-zero = -1, rem-by-zero = dividend. All match.
+  Capture: workloads/baseline-w1.txt

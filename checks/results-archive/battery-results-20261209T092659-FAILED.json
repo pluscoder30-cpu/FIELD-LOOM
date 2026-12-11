@@ -1,0 +1,230 @@
+{
+ "layer-md5-field-layer": {
+  "ok": true,
+  "detail": "29458ebe5af20dee81f8d09396ff1ad3"
+ },
+ "layer-md5-check-script": {
+  "ok": true,
+  "detail": "22ac07b1f020dde362347008e8d04d03"
+ },
+ "layer-self-check": {
+  "ok": true,
+  "detail": "rc=0 tail='constitution \\n[PASS] phi foundation \\n[PASS] spacing is 24 KB/TB \\n[PASS] persistence gate cross-process \\n\\nFAILURES: none\\n'"
+ },
+ "phase-c-python-agreement": {
+  "ok": true,
+  "detail": "8 steps sampled, mismatches=[]"
+ },
+ "phase-never-zero-100k": {
+  "ok": true,
+  "detail": "phase range over 100k steps: (0.000042, 6.283167]"
+ },
+ "cross-store-c-lands-python-reads": {
+  "ok": true,
+  "detail": "addr=0e5fbfced6243f3a... resolved 776B via python layer"
+ },
+ "cross-store-python-lands-c-reads": {
+  "ok": true,
+  "detail": "addr=a6571eb873707692... verify=true coherence=1.0"
+ },
+ "tamper-detected-by-c": {
+  "ok": true,
+  "detail": "1-byte tamper: C resolve refused (rc=3), python resolve refused, coherence 0.9 both sides; all-block tamper: coherence 0.09090909090909091 < 0.5618 both sides"
+ },
+ "dispatch-c-python-agreement": {
+  "ok": true,
+  "detail": "120 addresses: C dispatch == python dispatch, mismatches=0"
+ },
+ "dispatch-coverage-356": {
+  "ok": true,
+  "detail": "356/356 units hit over 3560 addresses, kinds=['field_aux', 'field_core', 'field_gpu']"
+ },
+ "coherence-never-zero": {
+  "ok": true,
+  "detail": "coherences=[0.5, 1.0, 1.0, 1.0, 1.0]"
+ },
+ "eq2-gate-values": {
+  "ok": true,
+  "detail": "E(C=1)=2.5358 (gate open), E(C=0.2)=0.1876 (gate closed)"
+ },
+ "eq1-recursion-fixed-points": {
+  "ok": true,
+  "detail": "Eq1 fixed points: agreement 1.0 -> C=1.000000, 0.3 -> C=0.300000, min seen 0.3000 (never 0)"
+ },
+ "baseline-w1-reproduced": {
+  "ok": true,
+  "detail": "stock rerun vs recorded baseline: 285B identical"
+ },
+ "converted-w1-equivalent": {
+  "ok": true,
+  "detail": "converted W1 vs baseline: 285B identical"
+ },
+ "converted-linux-4m-equivalent": {
+  "ok": true,
+  "detail": "converted Linux 4M vs baseline: 2714B identical"
+ },
+ "converted-linux-12m-equivalent": {
+  "ok": false,
+  "detail": "converted Linux 12M vs baseline: 4956B DIFFER"
+ },
+ "converted-determinism": {
+  "ok": true,
+  "detail": "two converted W1 runs byte-identical"
+ },
+ "w1-transcript-values": {
+  "ok": true,
+  "detail": "18 recorded values present, missing=[]"
+ },
+ "agent-session-e2e": {
+  "ok": true,
+  "detail": "boot->run->inspect->snapshot->modify->run->restore->verify all ok; state and memory rolled back"
+ },
+ "agent-determinism": {
+  "ok": true,
+  "detail": "same command sequence on two fresh stores -> identical responses (incl. field addresses)"
+ },
+ "agent-batch": {
+  "ok": true,
+  "detail": "5-command batch in one response (completed=5); failing batch stops at 2/3"
+ },
+ "agent-errors-structured": {
+  "ok": true,
+  "detail": "4 error cases all structured: ['not_booted', 'parse_error', 'unknown_command', 'range_error']"
+ },
+ "daemon-persistence": {
+  "ok": true,
+  "detail": "cycles accumulate across calls in one daemon: 1000 -> 2000"
+ },
+ "diag-agent-healthy": {
+  "ok": true,
+  "detail": "pre-boot diagnose: ok=True, mode=probe, 9 stages in order, all pass"
+ },
+ "diag-determinism": {
+  "ok": true,
+  "detail": "two diagnose runs on the same store and image -> identical reports (no wall-clock fields)"
+ },
+ "diag-missing-image-stage": {
+  "ok": true,
+  "detail": "nonexistent image -> failing stage boot_image_landing, code IMAGE_UNREADABLE"
+ },
+ "diag-truncated-image-stage": {
+  "ok": true,
+  "detail": "16-byte truncated W1 lands (stage pass) but faults in its first steps: failing stage first_steps_execution, code EXECUTION_FAULT"
+ },
+ "diag-bad-store-stage": {
+  "ok": true,
+  "detail": "store path under a regular file -> CLI exit 1, failing stage field_store_open, code STORE_NOT_WRITABLE"
+ },
+ "diag-tampered-layer-stage": {
+  "ok": true,
+  "detail": "tampered layer copy -> failing stage layer_integrity, code LAYER_MD5_MISMATCH, measured md5 reported"
+ },
+ "diag-boot-carries-diagnosis": {
+  "ok": true,
+  "detail": "a failed boot returns the diagnosis with the failure: failing stage boot_image_landing, not a bare error"
+ },
+ "diag-live-session-undisturbed": {
+  "ok": true,
+  "detail": "diagnose against a live session (and a live+probe diagnose) passes and the machine state is byte-identical before and after"
+ },
+ "diag-cli-healthy": {
+  "ok": true,
+  "detail": "CLI diagnose on a fresh store + W1: exit 0, ok=True, 9 stages"
+ },
+ "snapshot-restore-speed": {
+  "ok": true,
+  "detail": "restore 0.7 ms vs re-running 2M steps 500 ms (714x cheaper); restored cycles=2000000"
+ },
+ "daemon-vs-restart-speed": {
+  "ok": true,
+  "detail": "5-command procedure: resident daemon 5 ms vs fresh boot per command 291 ms"
+ },
+ "execution-rate-measured": {
+  "ok": false,
+  "detail": "Linux 12M: stock 22.73 Minstr/s (0.53s), converted 3.63 Minstr/s (3.31s), ratio 0.16x \u2014 converted pays field addressing per region crossing; outputs did not match: stock output (3086 B) differs from converted output (5697 B)"
+ },
+ "resident-footprint-measured": {
+  "ok": true,
+  "detail": "max RSS on Linux 4M run: stock 65.6 MiB (holds the 64 MiB RAM image) vs converted 11.2 MiB (addressing + 32-region resolution cache)"
+ },
+ "agent-protocol-full-session-surface": {
+  "ok": true,
+  "detail": "boot/run/console(uart_hex)/state/snapshot/restore/diagnose/halt all driven over the agent protocol; state values identical to the run response on the same session; gpus status in the protocol shape over 4 units; diagnose all nine stages pass"
+ },
+ "agent-linux-boot-state": {
+  "ok": true,
+  "detail": "Linux booted through the agent protocol and ran 1M steps: gate open (emergence 2.5420568827696464), 58 regions landed, store 4325635B"
+ },
+ "no-posix-outside-shim": {
+  "ok": true,
+  "detail": "no POSIX-only calls outside shim_posix.c (hits=[]); windows shim carries QPC/conio/CreateDirectoryA"
+ },
+ "one-command-clean-build": {
+  "ok": true,
+  "detail": "clean-copy `make build` succeeds; the fresh binary reproduces the W1 baseline"
+ },
+ "agent-demo-runs": {
+  "ok": true,
+  "detail": "agent_demo.py rc=0"
+ },
+ "x64-x1-equivalence": {
+  "ok": true,
+  "detail": "x86_64 X1 (freestanding) through the agent: status=exited, exit=7, output 53B identical to the stock-blink baseline"
+ },
+ "x64-x2-equivalence": {
+  "ok": false,
+  "detail": "EXCEPTION KeyError: 'uart_hex'"
+ },
+ "x64-agent-session-snapshot": {
+  "ok": false,
+  "detail": "x64 boot response wrong: {'ok': False, 'error': {'code': 'boot_failed', 'message': 'x86_64 boot failed'}, 'diagnosis': {'ok': True, 'diagnose': True, 'mode': 'store', 'store': '/tmp/fv-xagent-uds5pbsq/s', 'failing_stage': None, 'stages': [{'name': 'layer_integrity', 'status': 'pass', 'code': 'OK', 'detail': 'the field layer and its self-check match the recorded md5s byte for byte', 'values': {'field_layer_md5': '29458ebe5af20dee81f8d09396ff1ad3', 'check_script_md5': '22ac07b1f020dde362347008e8d04d03'}}, {'name': 'field_store_open', 'status': 'pass', 'code': 'OK', 'detail': 'store opens; registry absent (a fresh store is valid), payload file writable', 'values': {'entries': 0, 'payload_end': 0, 'layer_version': 2}}, {'name': 'registry_sync', 'status': 'pass', 'code': 'OK', 'detail': \"every registry entry sits inside the payload file and every sampled address re-derives; the payload file carries an unregistered tail (the adapter's deferred-registry state after an interrupted run \u2014 named divergence D2, not corruption)\", 'values': {'entries': 0, 'addresses_verified': 0, 'payload_bytes': 4096, 'registered_bytes': 0, 'unregistered_tail_bytes': 4096}}, {'name': 'eq2_gate', 'status': 'pass', 'code': 'OK', 'detail': 'reference state (no session: evaluated at C=1, step 1): emergence 2.53577 >= C_crit 0.5618, the gate is open', 'values': {'coherence': 1, 'emergence': 2.5357713340558274, 'threshold': 0.5618, 'step': 1}}, {'name': 'boot_image_landing', 'status': 'skip', 'code': 'WRONG_CORE_IMAGE', 'detail': \"the supplied image is an x86_64 ELF: the RISC-V landing probe does not apply \u2014 the x86_64 core's own probe is in the cores report\"}, {'name': 'dispatch_self_check', 'status': 'pass', 'code': 'OK', 'detail': 'dispatch resolves 3560 addresses inside the 356-unit constitution, 356 units covered, all three kinds present, every phase in (0, 2pi]', 'values': {'addresses_checked': 3560, 'units_covered': 356, 'units_total': 356}}, {'name': 'first_steps_execution', 'status': 'skip', 'code': 'WRONG_CORE_IMAGE', 'detail': 'the supplied image is an x86_64 ELF: first-steps execution is probed on its own core \u2014 see the cores report'}, {'name': 'console_path', 'status': 'skip', 'code': 'WRONG_CORE_IMAGE', 'detail': 'the supplied image is an x86_64 ELF: its console path is probed on its own core \u2014 see the cores report'}, {'name': 'field_gpus', 'status': 'pass', 'code': 'OK', 'detail': 'four field Omega GPUs: the rate surface at (g=0, n=85, c=0.563263) recomputes from the corpus formulas to 1e-12, the coherence amplifier checks, the Eq 1 closed form reproduces the iterated recursion across a 5-point sweep at 1e-9, and the four job classes route to GPU units 0-3, each serving', 'values': {'units': 4, 'D': 1364, 'F': 3.0660790223915726e+20, 'field_ops': 1.8964952067916518e+24, 'holographic_ops': 2.048214823334984e+26, 'vacuum_coupling': 949.1024910495821, 'vacuum_ops': 1.943965791031913e+29, 'amplifier': 1.369267192354624, 'eq1_closed_form': 0.7000000037024338}}], 'cores': {'riscv32': {'report': 'top-level'}, 'x86_64': {'probed': True, 'ok': False, 'stages': ['elf_image_landing', 'first_steps_execution', 'console_path'], 'instructions': 0, 'status': -1, 'exited': False, 'exit_code': 0, 'output_bytes': 0, 'pages': 0}, 'x86_64sys': {'probed': False, 'ok': True, 'detail': 'no bootable disk image supplied: supply one (MBR-signature image) as the diagnose image to probe the x86_64sys core'}}}}"
+ },
+ "x64-determinism": {
+  "ok": false,
+  "detail": "x86_64 boot+run+state on two fresh stores -> identical responses; gpus routing (classes->units 0-3, addresses) and rates_at identical (per-unit job counters excluded: they count digest work whose routing follows guest stack bytes seeded by host entropy)"
+ },
+ "diag-x64-core-probe": {
+  "ok": false,
+  "detail": "diagnose with an x86_64 ELF: ok=True, cores.x86_64 probed (instructions=0, exit=0, output=0B, pages=0); the three RISC-V guest stages report skip (WRONG_CORE_IMAGE), field_gpus passes"
+ },
+ "gpu-presence-arithmetic-routing": {
+  "ok": false,
+  "detail": "EXCEPTION KeyError: 'rates_at'"
+ },
+ "direct-form-vs-iterated": {
+  "ok": false,
+  "detail": "EXCEPTION KeyError: 'machine_step'"
+ },
+ "sys-stock-vs-converted-transcript": {
+  "ok": false,
+  "detail": "EXCEPTION OSError: [Errno 28] No space left on device"
+ },
+ "sys-agent-transcript-and-pages": {
+  "ok": false,
+  "detail": "EXCEPTION RuntimeError: sys boot response wrong: {'ok': False, 'error': {'code': 'io_error', 'message': 'could not read disk image file (or firmware ROM)'}}"
+ },
+ "sys-constitution-dispatch-mmio": {
+  "ok": false,
+  "detail": "EXCEPTION RuntimeError: sys boot response wrong: {'ok': False, 'error': {'code': 'io_error', 'message': 'could not read disk image file (or firmware ROM)'}}"
+ },
+ "sys-snapshot-restore": {
+  "ok": false,
+  "detail": "EXCEPTION RuntimeError: sys boot response wrong: {'ok': False, 'error': {'code': 'io_error', 'message': 'could not read disk image file (or firmware ROM)'}}"
+ },
+ "diag-sys-core-probe": {
+  "ok": false,
+  "detail": "diagnose with the LMTEST disk image: cores.x86_64sys probed (halted=False, transcript=0B, pages=0, digest_match=False, mmio=0); the three RISC-V guest stages report skip (WRONG_CORE_IMAGE)"
+ },
+ "sys-seabios-transcript-identity": {
+  "ok": false,
+  "detail": "seabios boot response wrong: {'code': 'io_error', 'message': 'could not read disk image file (or firmware ROM)'}"
+ },
+ "sys-double-boot-same-store": {
+  "ok": false,
+  "detail": "two consecutive x86_64sys boots against ONE store (separate daemons): boot1 PASS transcript=False, boot2 PASS transcript=False; staging locks left behind: []"
+ },
+ "disasm-known-instructions": {
+  "ok": false,
+  "detail": "EXCEPTION KeyError: 'rip'"
+ }
+}

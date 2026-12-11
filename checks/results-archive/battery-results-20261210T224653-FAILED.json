@@ -1,0 +1,230 @@
+{
+ "layer-md5-field-layer": {
+  "ok": true,
+  "detail": "29458ebe5af20dee81f8d09396ff1ad3"
+ },
+ "layer-md5-check-script": {
+  "ok": true,
+  "detail": "22ac07b1f020dde362347008e8d04d03"
+ },
+ "layer-self-check": {
+  "ok": true,
+  "detail": "rc=0 tail='constitution \\n[PASS] phi foundation \\n[PASS] spacing is 24 KB/TB \\n[PASS] persistence gate cross-process \\n\\nFAILURES: none\\n'"
+ },
+ "phase-c-python-agreement": {
+  "ok": true,
+  "detail": "8 steps sampled, mismatches=[]"
+ },
+ "phase-never-zero-100k": {
+  "ok": true,
+  "detail": "phase range over 100k steps: (0.000042, 6.283167]"
+ },
+ "cross-store-c-lands-python-reads": {
+  "ok": true,
+  "detail": "addr=0e5fbfced6243f3a... resolved 776B via python layer"
+ },
+ "cross-store-python-lands-c-reads": {
+  "ok": true,
+  "detail": "addr=a6571eb873707692... verify=true coherence=1.0"
+ },
+ "tamper-detected-by-c": {
+  "ok": true,
+  "detail": "1-byte tamper: C resolve refused (rc=3), python resolve refused, coherence 0.9 both sides; all-block tamper: coherence 0.09090909090909091 < 0.5618 both sides"
+ },
+ "dispatch-c-python-agreement": {
+  "ok": true,
+  "detail": "120 addresses: C dispatch == python dispatch, mismatches=0"
+ },
+ "dispatch-coverage-356": {
+  "ok": true,
+  "detail": "356/356 units hit over 3560 addresses, kinds=['field_aux', 'field_core', 'field_gpu']"
+ },
+ "coherence-never-zero": {
+  "ok": true,
+  "detail": "coherences=[0.5, 1.0, 1.0, 1.0, 1.0]"
+ },
+ "eq2-gate-values": {
+  "ok": true,
+  "detail": "E(C=1)=2.5358 (gate open), E(C=0.2)=0.1876 (gate closed)"
+ },
+ "eq1-recursion-fixed-points": {
+  "ok": true,
+  "detail": "Eq1 fixed points: agreement 1.0 -> C=1.000000, 0.3 -> C=0.300000, min seen 0.3000 (never 0)"
+ },
+ "baseline-w1-reproduced": {
+  "ok": true,
+  "detail": "stock rerun vs recorded baseline: 285B identical"
+ },
+ "converted-w1-equivalent": {
+  "ok": true,
+  "detail": "converted W1 vs baseline: 285B identical"
+ },
+ "converted-linux-4m-equivalent": {
+  "ok": true,
+  "detail": "converted Linux 4M vs baseline: 2714B identical"
+ },
+ "converted-linux-12m-equivalent": {
+  "ok": true,
+  "detail": "converted Linux 12M vs baseline: 3086B identical"
+ },
+ "converted-determinism": {
+  "ok": true,
+  "detail": "two converted W1 runs byte-identical"
+ },
+ "w1-transcript-values": {
+  "ok": true,
+  "detail": "18 recorded values present, missing=[]"
+ },
+ "agent-session-e2e": {
+  "ok": true,
+  "detail": "boot->run->inspect->snapshot->modify->run->restore->verify all ok; state and memory rolled back"
+ },
+ "agent-determinism": {
+  "ok": true,
+  "detail": "same command sequence on two fresh stores -> identical responses (incl. field addresses)"
+ },
+ "agent-batch": {
+  "ok": true,
+  "detail": "5-command batch in one response (completed=5); failing batch stops at 2/3"
+ },
+ "agent-errors-structured": {
+  "ok": true,
+  "detail": "4 error cases all structured: ['not_booted', 'parse_error', 'unknown_command', 'range_error']"
+ },
+ "daemon-persistence": {
+  "ok": true,
+  "detail": "cycles accumulate across calls in one daemon: 1000 -> 2000"
+ },
+ "diag-agent-healthy": {
+  "ok": true,
+  "detail": "pre-boot diagnose: ok=True, mode=probe, 9 stages in order, all pass"
+ },
+ "diag-determinism": {
+  "ok": true,
+  "detail": "two diagnose runs on the same store and image -> identical reports (no wall-clock fields)"
+ },
+ "diag-missing-image-stage": {
+  "ok": true,
+  "detail": "nonexistent image -> failing stage boot_image_landing, code IMAGE_UNREADABLE"
+ },
+ "diag-truncated-image-stage": {
+  "ok": true,
+  "detail": "16-byte truncated W1 lands (stage pass) but faults in its first steps: failing stage first_steps_execution, code EXECUTION_FAULT"
+ },
+ "diag-bad-store-stage": {
+  "ok": true,
+  "detail": "store path under a regular file -> CLI exit 1, failing stage field_store_open, code STORE_NOT_WRITABLE"
+ },
+ "diag-tampered-layer-stage": {
+  "ok": true,
+  "detail": "tampered layer copy -> failing stage layer_integrity, code LAYER_MD5_MISMATCH, measured md5 reported"
+ },
+ "diag-boot-carries-diagnosis": {
+  "ok": true,
+  "detail": "a failed boot returns the diagnosis with the failure: failing stage boot_image_landing, not a bare error"
+ },
+ "diag-live-session-undisturbed": {
+  "ok": true,
+  "detail": "diagnose against a live session (and a live+probe diagnose) passes and the machine state is byte-identical before and after"
+ },
+ "diag-cli-healthy": {
+  "ok": true,
+  "detail": "CLI diagnose on a fresh store + W1: exit 0, ok=True, 9 stages"
+ },
+ "snapshot-restore-speed": {
+  "ok": true,
+  "detail": "restore 0.6 ms vs re-running 2M steps 1079 ms (1900x cheaper); restored cycles=2000000"
+ },
+ "daemon-vs-restart-speed": {
+  "ok": true,
+  "detail": "5-command procedure: resident daemon 1 ms vs fresh boot per command 403 ms"
+ },
+ "execution-rate-measured": {
+  "ok": true,
+  "detail": "Linux 12M: stock 8.68 Minstr/s (1.38s), converted 0.67 Minstr/s (17.82s), ratio 0.08x \u2014 converted pays field addressing per region crossing; outputs identical"
+ },
+ "resident-footprint-measured": {
+  "ok": true,
+  "detail": "max RSS on Linux 4M run: stock 65.6 MiB (holds the 64 MiB RAM image) vs converted 11.4 MiB (addressing + 32-region resolution cache)"
+ },
+ "agent-protocol-full-session-surface": {
+  "ok": true,
+  "detail": "boot/run/console(uart_hex)/state/snapshot/restore/diagnose/halt all driven over the agent protocol; state values identical to the run response on the same session; gpus status in the protocol shape over 4 units; diagnose all nine stages pass"
+ },
+ "agent-linux-boot-state": {
+  "ok": true,
+  "detail": "Linux booted through the agent protocol and ran 1M steps: gate open (emergence 2.5420568827696464), 58 regions landed, store 4325635B"
+ },
+ "no-posix-outside-shim": {
+  "ok": true,
+  "detail": "no POSIX-only calls outside shim_posix.c (hits=[]); windows shim carries QPC/conio/CreateDirectoryA"
+ },
+ "one-command-clean-build": {
+  "ok": true,
+  "detail": "clean-copy `make build` succeeds; the fresh binary reproduces the W1 baseline"
+ },
+ "agent-demo-runs": {
+  "ok": true,
+  "detail": "agent_demo.py rc=0"
+ },
+ "x64-x1-equivalence": {
+  "ok": true,
+  "detail": "x86_64 X1 (freestanding) through the agent: status=exited, exit=7, output 53B identical to the stock-blink baseline"
+ },
+ "x64-x2-equivalence": {
+  "ok": true,
+  "detail": "x86_64 X2 (static glibc) through the agent: status=exited, exit=7, output 67B identical to the stock-blink baseline"
+ },
+ "x64-agent-session-snapshot": {
+  "ok": true,
+  "detail": "x64 session: boot->run->snapshot(2260 pages)->run->restore(written=2090, skipped_readonly=170)->RO-write refused->run to exit 7, output identical to baseline"
+ },
+ "x64-determinism": {
+  "ok": true,
+  "detail": "x86_64 boot+run+state on two fresh stores -> identical responses; gpus routing (classes->units 0-3, addresses) and rates_at identical (per-unit job counters excluded: they count digest work whose routing follows guest stack bytes seeded by host entropy)"
+ },
+ "diag-x64-core-probe": {
+  "ok": true,
+  "detail": "diagnose with an x86_64 ELF: ok=True, cores.x86_64 probed (instructions=18017, exit=7, output=53B, pages=2053); the three RISC-V guest stages report skip (WRONG_CORE_IMAGE), field_gpus passes"
+ },
+ "gpu-presence-arithmetic-routing": {
+  "ok": true,
+  "detail": "4 field Omega GPUs enumerated; classes eq1/eq2/phase/carrier routed to units [0, 1, 2, 3]; per-unit jobs=[16, 11, 13, 511], digest_jobs=525; rates_at(0, 85, c) matches the corpus formula set recomputed in Python at 1e-12 relative (field_ops=1.896495e+24, vacuum_ops=4.920920e+29)"
+ },
+ "direct-form-vs-iterated": {
+  "ok": true,
+  "detail": "live session: Eq 2 emergence and phase match the Python direct forms at 1e-12 at 4 observed steps (agreement 1.0, coherence pinned \u2014 mismatches=[]); diagnose field_gpus stage (in-product Eq 1 closed-form sweep vs iteration, sub-1 agreements included): pass; Python grid sweep 125 (C0, A, k) points vs iteration at 1e-9: mismatches=[]"
+ },
+ "sys-stock-vs-converted-transcript": {
+  "ok": true,
+  "detail": "LMTEST on stock Bochs vs converted Bochs: stock 132B, converted 132B, baseline 132B \u2014 BYTE-IDENTICAL; MEASURED wall stock=1.22s converted=2.20s, max RSS (cumulative children) stock=67248KB converted=67248KB"
+ },
+ "sys-agent-transcript-and-pages": {
+  "ok": true,
+  "detail": "x86_64sys through the agent: status=exited, transcript 132B identical to the stock baseline, guest pages landed in the field store: 135 sys/page/* entries (session directory pages=121)"
+ },
+ "sys-constitution-dispatch-mmio": {
+  "ok": true,
+  "detail": "constitution dispatch records for the system core: mmio handler transactions=21123, port_inp=505468, port_outp=13555 (instrumentation hooks + page-function handler dispatch), dispatch by kind={'field_gpu': 1, 'field_core': 27, 'field_aux': 97}, sys/dispatch payload landed in the store: True"
+ },
+ "sys-snapshot-restore": {
+  "ok": true,
+  "detail": "x86_64sys snapshot/restore (core-tagged FVSYS1): snapshot pages=121, restore ok=True, pages after restore=121"
+ },
+ "diag-sys-core-probe": {
+  "ok": false,
+  "detail": "diagnose with the LMTEST disk image: cores.x86_64sys probed (halted=False, transcript=0B, pages=0, digest_match=False, mmio=0); the three RISC-V guest stages report skip (WRONG_CORE_IMAGE)"
+ },
+ "sys-seabios-transcript-identity": {
+  "ok": false,
+  "detail": "seabios boot response wrong: {'code': 'io_error', 'message': 'could not read disk image file (or firmware ROM)'}"
+ },
+ "sys-double-boot-same-store": {
+  "ok": false,
+  "detail": "two consecutive x86_64sys boots against ONE store (separate daemons): boot1 PASS transcript=False, boot2 PASS transcript=False; staging locks left behind: []"
+ },
+ "disasm-known-instructions": {
+  "ok": true,
+  "detail": "disasm (Zydis): LMTEST boot sector @0x7c00 mode16 -> ['cli', 'xor', 'mov', 'mov'] (cli / xor ax, ax / mov sp, 0x7C00 asserted); live x86_64 session at entry rip=4198400 -> ['endbr64', 'mov', 'xor'] (endbr64 / mov eax, 0x19 asserted)"
+ }
+}

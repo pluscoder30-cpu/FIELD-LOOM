@@ -1,0 +1,37 @@
+# FIELD LOOM — repository hygiene.
+# The record files (reports/, checks/battery-results.json, the
+# baselines under workloads/) ARE the record and are committed;
+# only build outputs, caches, temp output, and probe artefacts
+# are ignored.
+
+# Build outputs (rebuildable: make build / make baseline)
+build/
+field-vm/src/field_layer_v2_marker
+
+# Runtime field stores — created by runs, never fixtures
+field_registry.json
+field_payloads.bin
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temp / probe artefacts from local runs
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+.diag-probe/
+*-probe/
+tmp/
+temp/
+
+# Delivery archive (a release artefact, not source)
+field-vm-*.zip
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/

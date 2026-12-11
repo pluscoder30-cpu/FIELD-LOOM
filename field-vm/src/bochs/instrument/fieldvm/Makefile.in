@@ -1,0 +1,93 @@
+# Copyright (C) 2001  The Bochs Project
+#
+# This library is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public
+# License as published by the Free Software Foundation; either
+# version 2 of the License, or (at your option) any later version.
+#
+# This library is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with this library; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
+
+
+
+@SUFFIX_LINE@
+
+srcdir = @srcdir@
+VPATH = @srcdir@
+
+SHELL = @SHELL@
+
+@SET_MAKE@
+
+CC = @CC@
+CFLAGS = @CFLAGS@
+CXX = @CXX@
+CXXFLAGS = @CXXFLAGS@
+CPPFLAGS = @CPPFLAGS@
+
+LDFLAGS = @LDFLAGS@
+LIBS = @LIBS@
+RANLIB = @RANLIB@
+AR = @AR@
+
+
+# ===========================================================
+# end of configurable options
+# ===========================================================
+
+
+BX_OBJS = \
+  instrument.o \
+  field_memory.o \
+  fjson.o \
+  sha256.o
+
+BX_INCLUDES =
+
+BX_INCDIRS = -I../.. -I$(srcdir)/../.. -I. -I$(srcdir)/.
+
+.@CPP_SUFFIX@.o:
+	$(CXX) -c $(BX_INCDIRS) $(CPPFLAGS) $(CXXFLAGS) @CXXFP@$< @OFP@$@
+
+
+.c.o:
+	$(CC) -c $(BX_INCDIRS) $(CPPFLAGS) $(CFLAGS) @CFP@$< @OFP@$@
+
+
+# FIELD VM conversion: the field layer adapter the conversion
+# glue links (field_memory.c + fjson.c + sha256.c, in
+# field-vm/src/ — three levels up from this directory in the
+# source tree). Compiled with the C compiler under the same
+# flags as the main build; each source includes its own
+# headers from its own directory.
+field_memory.o: $(srcdir)/../../../field_memory.c $(srcdir)/../../../field_memory.h $(srcdir)/../../../fjson.h $(srcdir)/../../../sha256.h
+	$(CC) -c $(BX_INCDIRS) $(CPPFLAGS) $(CFLAGS) @CFP@$(srcdir)/../../../field_memory.c @OFP@$@
+
+fjson.o: $(srcdir)/../../../fjson.c $(srcdir)/../../../fjson.h
+	$(CC) -c $(BX_INCDIRS) $(CPPFLAGS) $(CFLAGS) @CFP@$(srcdir)/../../../fjson.c @OFP@$@
+
+sha256.o: $(srcdir)/../../../sha256.c $(srcdir)/../../../sha256.h
+	$(CC) -c $(BX_INCDIRS) $(CPPFLAGS) $(CFLAGS) @CFP@$(srcdir)/../../../sha256.c @OFP@$@
+
+
+
+libinstrument.a: $(BX_OBJS)
+	@RMCOMMAND@ libinstrument.a
+	@MAKELIB@ $(BX_OBJS)
+	$(RANLIB) libinstrument.a
+
+$(BX_OBJS): $(BX_INCLUDES)
+
+
+clean:
+	@RMCOMMAND@ *.o
+	@RMCOMMAND@ *.a
+
+dist-clean: clean
+	@RMCOMMAND@ Makefile
