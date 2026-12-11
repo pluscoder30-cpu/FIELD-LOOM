@@ -105,8 +105,10 @@ mathematics' own calculated rate stands in the final report's
   Eq 1 and the Eq 2 emergence gate at this line; below it,
   stepping refuses. (0.563263 is the Omega file's own calibration
   constant, kept distinct from this gate everywhere.)
-- **46 lines.** The whole RISC-V conversion's diff in the core
-  header: comments, one include, and the Step signature's image
+- **56 lines.** The whole RISC-V conversion's diff in the core
+  header as the tree now stands (46 at the conversion, and the
+  L-S1 repair's 10-line deletion of the flat fallback macro
+  family): comments, one include, and the Step signature's image
   type. Decode and execute are upstream's, line for line.
 - **356 units.** The constitution the device dispatch resolves
   across: 4 field GPUs, 96 field cores, 256 aux.

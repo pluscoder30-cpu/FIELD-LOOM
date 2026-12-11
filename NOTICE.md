@@ -30,7 +30,9 @@ attribution everywhere it appears:
   the upstream license text also stands at
   `field-vm/src/UPSTREAM-LICENSE`). Converted at `field-vm/src/`
   — upstream decode/execute line for line; the RISC-V diff is
-  46 lines.
+  56 lines as the tree now stands (46 at the conversion; the
+  L-S1 repair's deletion of the flat fallback macro family
+  accounts for the rest).
 - **blink** — the x86_64 user-mode core's upstream, by Justin
   Alexander Roberts Tunney (jart). ISC License
   (`pristine/blink/LICENSE`). Vendored and converted at

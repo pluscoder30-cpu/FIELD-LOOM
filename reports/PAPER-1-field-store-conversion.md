@@ -37,9 +37,11 @@ store: guest RAM becomes a directory of 256-bit field addresses, one
 per 64 KiB region, over the store; payloads land in the store through
 the layer's model (phi phase walk, epoch keys, carrier shapes). The
 core itself barely changes — the diff against upstream's header is
-**46 lines**: the conversion comment, the include guard, one include,
+**56 lines** as the tree now stands: 46 at the conversion (the
+conversion comment, the include guard, one include,
 doc wording, and the Step signature's image type (`uint8_t *` →
-`fm_guestmem *`). **Decode, execute, and trap logic are upstream's,
+`fm_guestmem *`)) and 10 more removed by the later repair below.
+**Decode, execute, and trap logic are upstream's,
 untouched.** (Final report §2.) A later repair closed the one latent
 remnant: the header's flat fallback macro family, reachable only if
 the custom bus were absent, was deleted outright — without the field

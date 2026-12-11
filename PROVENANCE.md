@@ -40,7 +40,8 @@ order, and the record was kept at each step (`reports/`):
    and never edited; the C adapter (`field_memory.c`) implements
    the same model against the same store, and the battery
    cross-verifies the two implementations against each other.
-   The core header's conversion diff is 46 lines; decode and
+   The core header's conversion diff was 46 lines (56 as the
+   tree now stands, after item 12's repair); decode and
    execute are upstream's, line for line.
 3. **The agent harness.** The resident daemon and its JSON-lines
    protocol — boot, run, state, read, write, sync, snapshot,
@@ -111,7 +112,7 @@ order, and the record was kept at each step (`reports/`):
 | Package verification | 5/5 |
 | SYSBOOT check | 7/7 (both firmwares) |
 | Monte Carlo (seed 20261209, post-fix) | 347 trials · 347 pass |
-| RISC-V conversion diff (core header) | 46 lines |
+| RISC-V conversion diff (core header) | 56 lines as the tree now stands (46 at the conversion + the L-S1 repair's 10-line macro-family deletion) |
 | Resident memory, Linux 4M (stock → converted) | 65.6 MiB → 11.4 MiB (final-state battery pair 65.7 / 11.2) |
 | Field layer | v2 · md5 `29458ebe5af20dee81f8d09396ff1ad3` · byte-identical in every copy |
 

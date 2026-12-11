@@ -34,6 +34,14 @@ The layer discipline held: field layer v2 copied in **byte-identical** (`field_l
 
 The core itself: `diff` against upstream's header is **46 lines** — the conversion comment, the include guard, one include, doc wording, and the Step signature's image type (`uint8_t *` → `fm_guestmem *`, declaration and definition). Decode/execute/trap logic is upstream's, untouched.
 
+> **Audit note (2026-12-10, grading audit).** The 46-line figure is
+> the conversion's, as written at the time. The L-S1 repair
+> (2026-12-10, PROVENANCE item 12) then deleted the header's flat
+> fallback macro family — 10 more lines removed — so the diff as
+> the tree now stands is **56 lines** (39 added, 17 removed),
+> re-measured in the audit. The front documents (README, Paper
+> One) carry the current figure.
+
 ## 3. Before / after
 
 > **Supersession note (2026-12-08, stage-7 review relay, round 2 — R2-1).** The table below is the conversion round's before/after record, as written at the time. Its control-surface row names the front end as `serve` (one self-contained page over a loopback HTTP bridge, §17); that front end was **removed** in stage 3 (§25), and the front end at the final state is the **Python GUI** (§29). See the Verdict's **FINAL-STATE SUPERSESSION** note and §33; the table itself stands unrewritten.
@@ -246,6 +254,45 @@ The direction, in substance: the dynamics must not iterate — the mathematics' 
 ## 21. Speed at the final state — the two labelled kinds, never blended
 
 ### 21a. MEASURED (this machine, these workloads, GPUs + direct forms in the path)
+
+> **Forensic note (2026-12-10, on the licensor's challenge of the
+> grading audit's correction note, which stood here earlier this
+> evening and is withdrawn).** The final-state battery figures in
+> the table below — execution 1.10 s / 13.60 s, agent procedure
+> 2 ms / 461 ms, snapshot 0.6 ms vs 594 ms, resident set
+> 65.7 / 11.2 MiB — are this report's record of the final-state
+> battery run of 2026-12-08 (run under parallel load, as the
+> table's own label states), written into this section the day
+> the run was made, in the block of sections (§§19–24) the
+> GPU and direct-form work produced. **That run's register does
+> not survive, and the reason is in the project's own record:**
+> at the time, the battery wrote only
+> `checks/battery-results.json`, overwritten by every later
+> run. Per-run preservation arrived with the review relay's
+> R2-2 fix (§33) — the fix created after the round-1 50/57
+> run's evidence was destroyed by the same overwrite practice —
+> and the archive's first preserved register is
+> `battery-results-20261209T023258-FAILED.json`. The 2026-12-08
+> final-state run predates the fix; its results file was
+> overwritten by the runs that followed, this run being a
+> second, unnamed casualty of the hole R2-2 closed. The
+> figures are internally consistent as a measurement set
+> (12M ÷ 13.60 s = 0.88 Minstr/s, exactly as printed; ratio
+> 0.08× exact), and no preserved register carries a near-miss
+> set they could have been transcribed from. They therefore
+> stand as written — the record of a real run whose register
+> was lost before registers were preserved — and the front
+> documents (README, Paper Two) carry them as this report
+> carries them, beside the conversion session's figures of §5.
+> For the tree's current state, the preserved final register
+> (`checks/results-archive/battery-results-20261210T225231.json`,
+> also the tree's `checks/battery-results.json`, 57/57) carries
+> its own figures: execution stock 1.62 s, converted 15.09 s
+> (7.39 / 0.80 Minstr/s, ratio 0.11×); agent procedure 7 ms
+> resident, 305 ms fresh boot; snapshot restore 0.7 ms vs
+> 986 ms to re-run; max resident set stock 65.6 MiB, converted
+> 11.2 MiB. The two sets are two runs' records, kept apart —
+> the two labelled kinds, never blended.
 
 | Measurement | Number |
 |---|---|

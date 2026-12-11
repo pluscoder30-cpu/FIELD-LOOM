@@ -61,7 +61,7 @@ addressing in the box.
 | | |
 |---|---|
 | Guest architecture | RV32IMA + Zicsr, machine mode, CLINT / 8250 UART / syscon — upstream's contract, unchanged; plus an x86_64 user-mode core, and the x86_64 system core PHI SHUTTLE™ (see below) |
-| Core | upstream decode/execute, line for line (the RISC-V diff is 46 lines: comments, one include, the Step signature's image type; the x86_64 diff is two hook hunks) |
+| Core | upstream decode/execute, line for line (the RISC-V diff is 56 lines as the tree now stands: comments, one include, the Step signature's image type, and the flat fallback macro family deleted by the L-S1 repair; the x86_64 diff is two hook hunks) |
 | Memory | 64 KiB regions (RISC-V) / 4 KiB pages (x86_64), each named by a 256-bit field address in a field store (`field_registry.json` + `field_payloads.bin`, field layer v2 format) |
 | Addressing | phi phase walk, epoch keys, dynamic addresses — a region's address moves when its payload is re-landed |
 | Coherence | threshold **0.5618**; machine-state dynamics run on Eq 1 and Eq 2 (emergence gate) from Conscious Mathematics, evaluated in **direct form** on the field Omega GPUs (see below) |
