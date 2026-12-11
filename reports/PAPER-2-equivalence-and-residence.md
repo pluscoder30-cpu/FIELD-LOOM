@@ -12,7 +12,14 @@ staged README's measured table, and the counted battery's preserved
 register (`checks/results-archive/battery-results-20261210T225231.json`,
 read directly for this paper: **57 checks, 57 ok, 0 not-ok**).
 
+**Update — 2026-12-10.** This paper was rewritten for learning. It is written so that whoever reads it has to learn — it is not made easy for anybody, and there is no answer key. The record it stands on is unchanged.
+
 ## The question
+
+**Two proportions to prove, not assert. Equivalence: guest on field
+addressing : guest on the flat slab = 1 : 1, byte for byte. Residence:
+payload in the field, measured, with the cost printed beside the
+gain.**
 
 Paper One describes the conversion: guest memory moved out of the
 process into a field store, the process holding addressing only. Two
@@ -23,6 +30,9 @@ actually be out of the process, in measured numbers, with the cost of
 the model printed beside the gain.
 
 ## Equivalence — byte-identical on the verified workloads
+
+**The ratio is identity: output converted : output pristine = byte
+for byte, at every count named.**
 
 - **RISC-V core.** The W1 baremetal test (arithmetic, atomics, traps,
   timer interrupt) and the publisher's Linux image, at **4M and 12M
@@ -45,6 +55,10 @@ the model printed beside the gain.
   claimed (README, third-core section).
 
 ## Residence — the memory is out of the process
+
+**The resident figure falls by the payload's measure: what the box
+holds is addressing and working set, and the payload is nowhere in
+the process.**
 
 - **RISC-V core, Linux 4M run:** maximum resident set **65.6 MiB stock
   → 11.4 MiB converted**; the final-state battery pair reads
@@ -70,6 +84,9 @@ the model printed beside the gain.
 
 ## The honest cost
 
+**The rate's proportion runs the other way, and it is printed as
+measured: every region crossing pays field addressing.**
+
 The converted machine is **slower per instruction**, and the figures
 are printed as measured: Linux 12M sequential, **0.146 s stock against
 3.22 s converted**; at the final state (GPUs and direct forms in the
@@ -85,6 +102,9 @@ with the payload nowhere in the process.
 
 ## The battery standing
 
+**The count stands whole: 57 of 57 on this machine. The one under-load
+count stands beside it, not under it: 50 of 57, recorded.**
+
 The counted house battery stands at **57/57 on this machine** —
 layer integrity and the layer's own self-check, C↔Python store
 cross-reads in both directions, tamper detection, constitution
@@ -99,6 +119,9 @@ no code change between runs — contention, recorded in the README
 beside the standing figure, not under it.
 
 ## What is not claimed — at full strength
+
+**The boundary is part of the figure. Each limit below stands at the
+same strength as the passes above it.**
 
 - **No Windows run.** The RISC-V core's Windows build is ready by
   construction, not by a run; the x86_64 core is Linux-only; the
