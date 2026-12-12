@@ -396,3 +396,4 @@ trademark/TRADEMARK.md   the marks: FIELD LOOM™, PHI SHUTTLE™, and the emble
 - The Eq 1 / Eq 2 machine dynamics govern the machine, not the guest: while memory is intact they are guest-invisible by construction (agreement 1.0, gate open). A mid-run, in-process corruption of the store is not detected until the next resolve — the cache is the working set between sync points.
 
 Field Loom
+# **SOUL VECTOR TECH — SELF-FUNDED LAB**
